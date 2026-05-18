@@ -1,0 +1,46 @@
+Problem 1.3:
+1. So sánh Top-level Containers
+AWT: Các container mức cao nhất là Frame, Dialog, Window, và Applet. 
+Khi làm việc với AWT, bạn có thể thêm các thành phần (components) trực 
+tiếp vào Frame bằng lệnh add().
+Swing: Các container tương ứng là JFrame, JDialog, JWindow, và JApplet.
+Điểm khác biệt: Trong Swing (đặc biệt là các phiên bản Java cũ), 
+bạn không thêm trực tiếp vào JFrame mà phải thông qua một lớp đệm gọi là
+Content Pane. Đó là lý do trong code Swing bạn thường thấy dòng: 
+Container cp = getContentPane(); sau đó mới dùng cp.add().
+
+2. So sánh tên lớp của các thành phần (Components)
+Đây là điểm dễ nhận biết nhất khi đọc code:
+AWT: Các thành phần có tên gọi ngắn gọn, ví dụ: Button, Label, TextField, 
+TextArea, List, Checkbox.
+Swing: Hầu hết các thành phần của Swing đều có tiền tố "J" để phân biệt, 
+ví dụ: JButton, JLabel, JTextField, JTextArea, JList, JCheckBox.
+Bản chất: Các thành phần AWT được gọi là Heavyweight (nặng) vì chúng dựa 
+vào mã nguồn của hệ điều hành. Các thành phần Swing là Lightweight (nhẹ) vì 
+chúng được vẽ hoàn toàn bằng Java.
+
+3. So sánh việc xử lý sự kiện (Event-handling)
+Sự tương đồng: Cả AWT và Swing đều sử dụng chung một mô hình xử lý sự kiện 
+gọi là Delegation Event Model. Cả hai đều dùng các interface trong gói 
+java.awt.event (như ActionListener, MouseListener, WindowListener).
+
+Điểm khác biệt:
+Swing cung cấp nhiều loại sự kiện chuyên sâu hơn (như DocumentEvent 
+để theo dõi thay đổi từng ký tự trong ô nhập liệu, hoặc các sự kiện cho 
+bảng JTable, cây JTree).
+Luồng xử lý (Threading): Swing không an toàn về luồng (not thread-safe). 
+Các cập nhật giao diện Swing nên được thực hiện trên một luồng riêng gọi là 
+Event Dispatch Thread (EDT) để tránh xung đột, trong khi AWT đơn giản hơn về 
+mặt này nhưng dễ gây treo máy hơn.
+
+4. So sánh về ngoại hình (Appearances)
+AWT (Platform-dependent): Giao diện của ứng dụng AWT sẽ thay đổi tùy 
+theo hệ điều hành mà nó đang chạy. Trên Windows nó sẽ giống phần mềm Windows, 
+trên Mac nó sẽ giống Mac (gọi là "Look and Feel" của hệ thống). Điều này đôi 
+khi làm bố cục bị xô lệch khi mang sang máy khác.
+
+Swing (Platform-independent): Swing cho phép lập trình viên chọn giao diện 
+bất kỳ bất kể hệ điều hành nào (Pluggable Look and Feel). Bạn có thể làm 
+cho ứng dụng trên Windows trông giống hệt như trên Mac. Swing cũng hỗ trợ 
+nhiều tính năng đồ họa nâng cao như: bo góc, đổ bóng, biểu tượng (icons) và 
+độ trong suốt mà AWT không có.
