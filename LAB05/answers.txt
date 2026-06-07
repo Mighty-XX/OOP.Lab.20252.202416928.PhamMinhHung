@@ -1,0 +1,43 @@
+Lab5:
+Ex13.
+Phần 1: Cơ sở về Xử lý Ngoại lệ (Từ tài liệu IBM)
+Nội dung này tập trung vào việc giải thích Ngoại lệ (Exception) là gì và cách vận hành nó trong code.
+
+Định nghĩa: Ngoại lệ là một sự kiện bất thường xảy ra trong lúc chạy chương trình, làm gián đoạn luồng thực thi bình thường (ví dụ: chia cho số 0, gọi file không tồn tại, hết bộ nhớ).
+
+Cơ chế 3 khối lệnh kinh điển:
+
+try: Bao bọc đoạn code "có nguy cơ" sinh ra lỗi.
+
+catch: Nơi chứa code để xử lý lỗi nếu nó thực sự xảy ra (hiện thông báo, ghi log).
+
+finally: Khối code luôn luôn được chạy dù có lỗi hay không. Thường dùng để "dọn dẹp" (như đóng file, ngắt kết nối mạng).
+
+Phân loại Exception:
+
+Checked Exceptions: Lỗi máy tính bắt buộc lập trình viên phải xử lý lúc viết code (bọc try-catch hoặc ném đi bằng throws), nếu không code sẽ không thể biên dịch. (Ví dụ: IOException).
+
+Unchecked Exceptions (Runtime Exceptions): Lỗi logic do lập trình viên viết sai (như trỏ vào null, mảng vượt quá giới hạn). Máy tính không ép phải try-catch, mà lập trình viên phải tự sửa logic code.
+
+Phần 2: Nguyên tắc và Mẹo thiết kế thực chiến (Từ tài liệu Microsoft)
+Nội dung này không dạy cú pháp nữa, mà dạy bạn cách sử dụng Exception sao cho chuyên nghiệp và tối ưu hiệu suất.
+
+1. Tại sao dùng Exception thay vì Mã lỗi (Error Codes)?
+
+Ngày xưa, code hay trả về lỗi dạng số (vd: -1 là lỗi file, 404 là lỗi mạng). Điều này khiến code bị rườm rà vì đi đâu cũng phải viết lệnh if kiểm tra mã lỗi.
+
+Ngoại lệ giúp tách bạch luồng code chạy bình thường và luồng code xử lý lỗi ra hai nơi khác nhau, giúp code sạch và dễ đọc hơn rất nhiều. Hơn nữa, Ngoại lệ không thể bị "lờ đi" một cách vô tình như mã lỗi.
+
+2. Không dùng Exception để điều khiển luồng logic (Control Flow)
+
+Chỉ ném lỗi (Throw) khi sự việc đó thực sự là ngoại lệ hiếm gặp. Tuyệt đối không dùng Exception để thay thế lệnh if-else thông thường (ví dụ: không dùng catch lỗi để kiểm tra xem mảng đã duyệt đến phần tử cuối hay chưa). Điều này làm phần mềm chạy cực kỳ chậm.
+
+3. Quản lý tài nguyên an toàn (RAII / Try-with-resources)
+
+Khi một lỗi văng ra giữa chừng, chương trình có thể bị thoát đột ngột. Nguyên tắc tối thượng là phải đảm bảo bộ nhớ, file đã mở, hoặc kết nối cơ sở dữ liệu phải được đóng lại an toàn để không bị rò rỉ bộ nhớ (Memory Leak).
+
+4. Throw by Value, Catch by Reference
+
+Khi ném lỗi: Hãy ném một object lỗi mới (vd: throw new Exception("Lỗi");).
+
+Khi bắt lỗi: Hãy bắt theo dạng tham chiếu để tránh việc chương trình phải copy object lỗi ra nhiều bản, gây tốn bộ nhớ và làm mất tính đa hình (Polymorphism).
